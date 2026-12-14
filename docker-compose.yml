@@ -1,0 +1,35 @@
+services:
+  # อัปเดตโครงสร้างตารางและสร้างบัญชี Admin 2 User ไปที่ 172.16.101.34/meeting_db ก่อนเปิดเว็บ
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: migrator
+    container_name: meeting_room_migrate
+    env_file:
+      - .env
+    command: sh -c "npx prisma db push --skip-generate && npx tsx prisma/seed-product.ts"
+    restart: "no"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runner
+      args:
+        NEXT_PUBLIC_BASE_PATH: ${NEXT_PUBLIC_BASE_PATH:-/meeting-room}
+    container_name: meeting_room_app
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: "0.0.0.0"
+    ports:
+      - "2026:3000"
+    volumes:
+      - ./public/uploads:/app/public/uploads
+    depends_on:
+      migrate:
+        condition: service_completed_successfully

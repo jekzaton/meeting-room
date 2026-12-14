@@ -1,0 +1,46 @@
+# Dependencies & Build Outputs (ใน Dockerfile มีการติดตั้งและ build ใหม่ทั้งหมดอยู่แล้ว)
+node_modules
+.next
+out
+build
+dist
+.turbo
+
+# Environment & Secrets (ส่งผ่าน env_file ใน docker-compose.yml ตอนรันแทน)
+.env
+.env.*
+!.env.example
+
+# Git & Version Control
+.git
+.gitignore
+.gitattributes
+.github
+
+# Docker Files (ไม่จำเป็นต้องส่งเข้า Build Context)
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Logs & Debug Files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# IDE, OS & Temporary Files
+.vscode
+.idea
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+tmp
+temp
+coverage
+.nyc_output
+
+# Documentation
+README.md
+docs
