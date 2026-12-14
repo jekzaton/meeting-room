@@ -1,0 +1,224 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "mysql"
+    url      = env("DATABASE_URL")
+}
+
+enum AdminRole {
+    ADMIN
+}
+
+enum UserRole {
+    USER
+}
+
+enum AuthProviderType {
+    LOCAL
+    PROVIDER_ID
+}
+
+enum RoomStatus {
+    AVAILABLE
+    MAINTENANCE
+}
+
+enum BookingStatus {
+    PENDING
+    APPROVED
+    REJECTED
+    CANCELLED
+}
+
+// ==========================================
+// 1. บัญชีผู้ดูแลระบบ (Admin Accounts)
+// ==========================================
+model AdminAccount {
+    id           String    @id @default(cuid())
+    username     String    @unique @db.VarChar(60)
+    passwordHash String    @map("password_hash") @db.VarChar(255)
+    fullName     String    @map("full_name") @db.VarChar(120)
+    email        String?   @unique @db.VarChar(120)
+    role         AdminRole @default(ADMIN)
+    isActive     Boolean   @default(true) @map("is_active")
+    lastLoginAt  DateTime? @map("last_login_at")
+    createdAt    DateTime  @default(now()) @map("created_at")
+    updatedAt    DateTime  @updatedAt @map("updated_at")
+
+    @@map("admin_accounts")
+}
+
+model User {
+    id              String           @id @default(cuid())
+    ac_cid          String?          @unique @db.VarChar(13) // เลขบัตรประชาชน 13 หลัก (ห้ามซ้ำ)
+    username        String?          @unique @db.VarChar(60) // กำหนดให้ username = ac_cid
+    passwordHash    String?          @map("password_hash") @db.VarChar(255)
+    providerId      String?          @unique @map("provider_id") @db.VarChar(100)
+    hashCid         String?          @unique @map("hash_cid") @db.VarChar(128)
+    ac_pname        String?          @db.VarChar(50) // คำนำหน้า
+    ac_fname        String?          @db.VarChar(150) // ชื่อจริง
+    ac_lname        String?          @db.VarChar(150) // นามสกุล
+    fullName        String           @map("full_name") @db.VarChar(150)
+    ac_phone_number String?          @db.VarChar(20) // เบอร์โทรศัพท์
+    email           String?          @db.VarChar(120)
+    dep_id          Int? // รหัสแผนก (เชื่อมกับ departments.dep_id)
+    department      Department?      @relation(fields: [dep_id], references: [dep_id], onDelete: SetNull)
+    ps_id           Int? // รหัสตำแหน่ง (เชื่อมกับ positions.ps_id)
+    positionRef     Position?        @relation(fields: [ps_id], references: [ps_id], onDelete: SetNull)
+    position        String?          @db.VarChar(150)
+    hcode           String?          @db.VarChar(20)
+    hnameTh         String?          @map("hname_th") @db.VarChar(200)
+    authType        AuthProviderType @default(LOCAL) @map("auth_type")
+    role            UserRole         @default(USER)
+    isActive        Boolean          @default(true) @map("is_active")
+    bookings        Booking[]
+    createdAt       DateTime         @default(now()) @map("created_at")
+    updatedAt       DateTime         @updatedAt @map("updated_at")
+
+    @@index([hcode])
+    @@index([dep_id])
+    @@index([ps_id])
+    @@map("users")
+}
+
+model Department {
+    dep_id    Int      @id @default(autoincrement())
+    dep_name  String   @unique @db.VarChar(255)
+    dep_phone String?  @db.VarChar(20)
+    isActive  Boolean  @default(true) @map("is_active")
+    users     User[]
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
+
+    @@map("departments")
+}
+
+model Position {
+    ps_id     Int      @id @default(autoincrement())
+    ps_name   String   @unique @db.VarChar(255)
+    isActive  Boolean  @default(true) @map("is_active")
+    users     User[]
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @updatedAt @map("updated_at")
+
+    @@map("positions")
+}
+
+// ==========================================
+// 4. ห้องประชุม, อุปกรณ์ และรายการจอง
+// ==========================================
+model Room {
+    id          String     @id @default(cuid())
+    name        String     @db.VarChar(120)
+    code        String     @unique @db.VarChar(30)
+    capacity    Int
+    location    String     @db.VarChar(150)
+    description String?    @db.Text
+    images      Json?
+    colorTheme  String     @default("from-indigo-500 to-purple-600") @map("color_theme") @db.VarChar(100)
+    status      RoomStatus @default(AVAILABLE)
+    bookings    Booking[]
+    createdAt   DateTime   @default(now()) @map("created_at")
+    updatedAt   DateTime   @updatedAt @map("updated_at")
+
+    @@map("rooms")
+}
+
+model Equipment {
+    id        String             @id @default(cuid())
+    name      String             @db.VarChar(120)
+    code      String             @unique @db.VarChar(30)
+    category  String             @db.VarChar(60)
+    totalQty  Int                @default(1) @map("total_qty")
+    status    String             @default("ACTIVE") @db.VarChar(20)
+    bookings  BookingEquipment[]
+    createdAt DateTime           @default(now()) @map("created_at")
+    updatedAt DateTime           @updatedAt @map("updated_at")
+
+    @@map("equipment")
+}
+
+model Booking {
+    id            String             @id @default(cuid())
+    title         String             @db.VarChar(200)
+    description   String?            @db.Text
+    startTime     DateTime           @map("start_time")
+    endTime       DateTime           @map("end_time")
+    attendees     Int                @default(1)
+    status        BookingStatus      @default(PENDING)
+    bookedBy      String             @map("booked_by") @db.VarChar(120)
+    department    String?            @db.VarChar(120)
+    internalPhone String?            @map("internal_phone") @db.VarChar(30) // เบอร์โทรภายใน
+    mobilePhone   String?            @map("mobile_phone") @db.VarChar(30) // เบอร์โทรส่วนตัว
+    roomId        String             @map("room_id")
+    room          Room               @relation(fields: [roomId], references: [id], onDelete: Restrict)
+    userId        String?            @map("user_id")
+    user          User?              @relation(fields: [userId], references: [id], onDelete: SetNull)
+    equipments    BookingEquipment[]
+    createdAt     DateTime           @default(now()) @map("created_at")
+    updatedAt     DateTime           @updatedAt @map("updated_at")
+
+    @@index([roomId, startTime, endTime])
+    @@index([status])
+    @@map("bookings")
+}
+
+model BookingEquipment {
+    bookingId   String    @map("booking_id")
+    equipmentId String    @map("equipment_id")
+    quantity    Int       @default(1)
+    booking     Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+    equipment   Equipment @relation(fields: [equipmentId], references: [id], onDelete: Restrict)
+
+    @@id([bookingId, equipmentId])
+    @@map("booking_equipments")
+}
+
+// ==========================================
+// 5. การตั้งค่าการแจ้งเตือน LINE (MorPromt2F Notify API)
+// ==========================================
+model LineNotifyConfig {
+    id                 String    @id @default("default")
+    name               String    @default("กลุ่มแจ้งเตือนจองห้องประชุม รพ.ยางตลาด") @db.VarChar(150)
+    endpointUrl        String    @default("https://morpromt2f.moph.go.th/api/notify/send") @map("endpoint_url") @db.VarChar(255)
+    clientKey          String    @default("") @map("client_key") @db.VarChar(255)
+    secretKey          String    @default("") @map("secret_key") @db.VarChar(255)
+    isEnabled          Boolean   @default(true) @map("is_enabled")
+    notifyOnNewBooking Boolean   @default(true) @map("notify_on_new_booking")
+    notifyOnApproved   Boolean   @default(false) @map("notify_on_approved")
+    lastTestedAt       DateTime? @map("last_tested_at")
+    lastTestStatus     String?   @map("last_test_status") @db.VarChar(30) // "SUCCESS" | "ERROR"
+    lastTestMessage    String?   @map("last_test_message") @db.Text
+    createdAt          DateTime  @default(now()) @map("created_at")
+    updatedAt          DateTime  @updatedAt @map("updated_at")
+
+    @@map("line_notify_configs")
+}
+
+enum GuideTargetRole {
+    USER
+    ADMIN
+}
+
+// ==========================================
+// 6. คู่มือการใช้งานระบบจองห้องประชุม (PDF Guides)
+// ==========================================
+model MeetingGuide {
+    id          String          @id @default(cuid())
+    title       String          @db.VarChar(200)
+    description String?         @db.Text
+    targetRole  GuideTargetRole @default(USER) @map("target_role")
+    version     String          @default("v1.0") @db.VarChar(30)
+    pdfUrl      String          @map("pdf_url") @db.VarChar(500)
+    fileName    String?         @map("file_name") @db.VarChar(255)
+    fileSize    Int?            @map("file_size") // ขนาดไฟล์เป็น bytes
+    sortOrder   Int             @default(0) @map("sort_order")
+    isActive    Boolean         @default(true) @map("is_active")
+    createdAt   DateTime        @default(now()) @map("created_at")
+    updatedAt   DateTime        @updatedAt @map("updated_at")
+
+    @@index([targetRole, isActive, sortOrder])
+    @@map("meeting_guides")
+}

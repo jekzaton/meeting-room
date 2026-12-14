@@ -1,0 +1,35 @@
+import { NextRequest, NextResponse } from "next/server";
+import { auth } from "@/lib/auth";
+import {
+  createPersonDbConnection,
+  resyncDepartmentsFromPersonDb,
+} from "@/lib/person-db";
+
+export async function POST(req: NextRequest) {
+  const session = await auth();
+  const isAdmin =
+    (session?.user as { accountTable?: string })?.accountTable === "ADMIN";
+  if (!isAdmin) {
+    return NextResponse.json(
+      { error: "สงวนสิทธิ์เฉพาะผู้ดูแลระบบ (Admin) เท่านั้น" },
+      { status: 403 },
+    );
+  }
+
+  let conn;
+  try {
+    const body = await req.json().catch(() => ({}));
+    conn = await createPersonDbConnection(body);
+    const summary = await resyncDepartmentsFromPersonDb(conn);
+
+    return NextResponse.json({ success: true, summary });
+  } catch (error) {
+    const message =
+      error instanceof Error
+        ? error.message
+        : "ไม่สามารถเชื่อมต่อ Server 172.16.101.34 (person_yth_db.tbl_department) ได้";
+    return NextResponse.json({ error: message }, { status: 400 });
+  } finally {
+    if (conn) await conn.end().catch(() => {});
+  }
+}
