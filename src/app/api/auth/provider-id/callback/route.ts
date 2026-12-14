@@ -1,24 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-<<<<<<< HEAD
 import { cookies } from "next/headers";
-=======
->>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
 import { prisma } from "@/lib/prisma";
 import { signIn } from "@/lib/auth";
 import {
   getBasePath,
   getPublicOrigin,
-<<<<<<< HEAD
   getProviderRedirectUri,
-=======
-  getProviderIdRedirectUri,
->>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
 } from "@/lib/url";
 
 export async function GET(req: NextRequest) {
   const origin = getPublicOrigin(req);
   const basePath = getBasePath();
-<<<<<<< HEAD
   const redirectUri =
     req.cookies.get("provider_id_redirect_uri")?.value ||
     getProviderRedirectUri(req);
@@ -34,15 +26,6 @@ export async function GET(req: NextRequest) {
   const code = req.nextUrl.searchParams.get("code");
   if (!code) {
     return redirectWithError("missing_code");
-=======
-  const redirectUri = getProviderIdRedirectUri(req);
-
-  const code = req.nextUrl.searchParams.get("code");
-  if (!code) {
-    return NextResponse.redirect(
-      new URL(`${basePath}/login?error=missing_code`, origin),
-    );
->>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
   }
 
   try {
@@ -139,7 +122,6 @@ export async function GET(req: NextRequest) {
     });
 
     if (!dbUser.isActive) {
-<<<<<<< HEAD
       return redirectWithError("account_disabled");
     }
 
@@ -150,17 +132,6 @@ export async function GET(req: NextRequest) {
     await signIn("provider-id-token", {
       userId: dbUser.id,
       redirectTo: `${origin}${basePath}/admin`,
-=======
-      return NextResponse.redirect(
-        new URL(`${basePath}/login?error=account_disabled`, origin),
-      );
-    }
-
-    // สร้าง Session เข้าสู่ระบบหลังบ้าน
-    await signIn("provider-id-token", {
-      userId: dbUser.id,
-      redirectTo: `${basePath}/admin`,
->>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
     });
   } catch (err) {
     // NextAuth signIn จะโยน NEXT_REDIRECT เมื่อสำเร็จ ให้ปล่อยผ่าน
@@ -174,12 +145,6 @@ export async function GET(req: NextRequest) {
     }
 
     console.error("Provider ID OAuth Error:", err);
-<<<<<<< HEAD
     return redirectWithError("provider_id_failed");
-=======
-    return NextResponse.redirect(
-      new URL(`${basePath}/login?error=provider_id_failed`, origin),
-    );
->>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
   }
 }

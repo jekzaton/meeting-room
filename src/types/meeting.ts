@@ -7,10 +7,7 @@ export interface Room {
   description?: string | null;
   colorTheme: string;
   status: "AVAILABLE" | "MAINTENANCE";
-<<<<<<< HEAD
   images?: string[];
-=======
->>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
 }
 
 export interface Equipment {
@@ -34,7 +31,6 @@ export interface Booking {
   department?: string | null;
   roomId: string;
   room: Room;
-<<<<<<< HEAD
   equipments: {
     equipment: {
       id: string;
@@ -42,7 +38,4 @@ export interface Booking {
     };
     quantity?: number;
   }[];
-=======
-  equipments: { equipment: { id: string; name: string } }[];
->>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
 }

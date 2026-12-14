@@ -47,7 +47,6 @@ export default function PublicPortal({
         meetingService.getRooms(),
         meetingService.getBookings(),
       ]);
-<<<<<<< HEAD
 
       setRooms(
         latestRooms.map((r) => ({
@@ -70,14 +69,6 @@ export default function PublicPortal({
           })) as Booking[],
       );
 
-=======
-      setRooms(latestRooms);
-      setBookings(
-        latestBookings.filter(
-          (b) => b.status === "APPROVED" || b.status === "PENDING",
-        ),
-      );
->>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
       setNowMs(Date.now());
     } catch {
       // คงข้อมูลเดิมไว้หากเชื่อมต่อไม่สำเร็จชั่วคราว
@@ -186,15 +177,12 @@ export default function PublicPortal({
     setSearchQuery("");
   };
 
-<<<<<<< HEAD
   const activeRoomIndex = useMemo(() => {
     if (!activeBooking) return 0;
     const idx = rooms.findIndex((r) => r.id === activeBooking.roomId);
     return idx >= 0 ? idx : 0;
   }, [activeBooking, rooms]);
 
-=======
->>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
   return (
     <div className="space-y-8">
       <BookingHeroStats
@@ -239,7 +227,6 @@ export default function PublicPortal({
       </div>
 
       <BookingDetailModal
-<<<<<<< HEAD
         booking={
           activeBooking
             ? {
@@ -275,9 +262,6 @@ export default function PublicPortal({
             : null
         }
         roomIndex={activeRoomIndex}
-=======
-        booking={activeBooking}
->>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
         onClose={() => setActiveBooking(null)}
       />
     </div>

@@ -2,10 +2,7 @@
 
 import { useState, useId } from "react";
 import { useSearchParams } from "next/navigation";
-<<<<<<< HEAD
 import { signIn } from "next-auth/react";
-=======
->>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -35,10 +32,7 @@ const ERROR_MESSAGES: Record<string, string> = {
 export default function LoginForm() {
   const searchParams = useSearchParams();
   const urlError = searchParams.get("error") || "";
-<<<<<<< HEAD
   const rawCallbackUrl = searchParams.get("callbackUrl") || "";
-=======
->>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "/meeting-room";
 
   const usernameInputId = useId();
@@ -52,7 +46,6 @@ export default function LoginForm() {
   );
   const [loading, setLoading] = useState(false);
 
-<<<<<<< HEAD
   const resolveRedirectTarget = (): string => {
     const defaultTarget = `${window.location.origin}${basePath}/admin`;
     if (!rawCallbackUrl) return defaultTarget;
@@ -76,8 +69,6 @@ export default function LoginForm() {
     return defaultTarget;
   };
 
-=======
->>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
   const handleLocalLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (loading) return;
@@ -92,7 +83,6 @@ export default function LoginForm() {
     setError("");
 
     try {
-<<<<<<< HEAD
       const res = await signIn("credentials", {
         username: trimmedUsername,
         password,
@@ -100,75 +90,14 @@ export default function LoginForm() {
       });
 
       if (!res || res.error) {
-=======
-      // 1. ดึง CSRF Token จาก /meeting-room/api/auth/csrf
-      const csrfRes = await fetch(`${basePath}/api/auth/csrf`, {
-        method: "GET",
-        credentials: "same-origin",
-        cache: "no-store",
-      });
-
-      if (!csrfRes.ok) {
-        throw new Error(
-          "ไม่สามารถเชื่อมต่อระบบยืนยันตัวตนได้ กรุณาลองใหม่อีกครั้ง",
-        );
-      }
-
-      const csrfData: { csrfToken?: string } = await csrfRes.json();
-      if (!csrfData?.csrfToken) {
-        throw new Error(
-          "ไม่พบโทเค็นความปลอดภัย (CSRF Token) กรุณารีเฟรชหน้าเว็บ",
-        );
-      }
-
-      // 2. ส่งข้อมูลเข้าสู่ระบบไปที่ /meeting-room/api/auth/callback/credentials
-      const callbackUrl = `${window.location.origin}${basePath}/admin`;
-      const body = new URLSearchParams({
-        csrfToken: csrfData.csrfToken,
-        username: trimmedUsername,
-        password,
-        callbackUrl,
-        json: "true",
-      });
-
-      const loginRes = await fetch(
-        `${basePath}/api/auth/callback/credentials`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-          },
-          body: body.toString(),
-          credentials: "same-origin",
-        },
-      );
-
-      const data = (await loginRes.json().catch(() => null)) as {
-        url?: string;
-      } | null;
-
-      const resolvedUrl = data?.url || loginRes.url || "";
-      const hasAuthError =
-        !loginRes.ok ||
-        resolvedUrl.includes("error=") ||
-        resolvedUrl.endsWith("/login");
-
-      if (hasAuthError) {
->>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
         setError(
           "ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง หรือบัญชีถูกระงับการใช้งาน",
         );
         return;
       }
 
-<<<<<<< HEAD
       // เข้าสู่ระบบสำเร็จ -> เปลี่ยนหน้าโดยยึด Origin ปัจจุบัน (localhost หรือ IP/Domain จริง)
       window.location.assign(resolveRedirectTarget());
-=======
-      // เข้าสู่ระบบสำเร็จ -> พาไปหน้าหลังบ้าน /meeting-room/admin
-      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-      window.location.assign(`${basePath}/admin`);
->>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
     } catch (err) {
       setError(
         err instanceof Error

@@ -11,13 +11,17 @@ const prompt = Prompt({
   variable: "--font-prompt",
 });
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "/meeting-room";
+const iconPath = `${basePath}/images/logo/logo-icon.svg`;
+
 export const metadata: Metadata = {
-<<<<<<< HEAD
   title: "YTH Meeting Room",
-=======
-  title: "Smart Meeting Room | ระบบจองห้องประชุม โรงพยาบาลยางตลาด",
->>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
   description: "ระบบบริหารจัดการและจองห้องประชุมออนไลน์ โรงพยาบาลยางตลาด",
+  icons: {
+    icon: [{ url: iconPath, type: "image/svg+xml" }],
+    shortcut: iconPath,
+    apple: iconPath,
+  },
 };
 
 export default function RootLayout({

@@ -28,7 +28,6 @@ import {
 } from "@/components/admin/dashboard/types";
 import RoomImageLightboxModal from "@/components/booking/RoomImageLightboxModal";
 
-<<<<<<< HEAD
 export type PublicBookingDetailItem = Omit<
   CalendarBookingItem,
   "description" | "department" | "internalPhone" | "userPhone"
@@ -42,11 +41,6 @@ export type PublicBookingDetailItem = Omit<
 interface BookingDetailModalProps {
   booking: PublicBookingDetailItem | null;
   roomIndex?: number;
-=======
-interface BookingDetailModalProps {
-  booking: CalendarBookingItem | null;
-  roomIndex: number;
->>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
   isUpdatingStatus?: boolean;
   onClose: () => void;
   onUpdateStatus?: (id: string, status: BookingStatusType) => Promise<void>;
@@ -80,11 +74,7 @@ function formatThaiDateTimeRange(startIso: string, endIso: string): string {
 
 export default function BookingDetailModal({
   booking,
-<<<<<<< HEAD
   roomIndex = 0,
-=======
-  roomIndex,
->>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
   isUpdatingStatus = false,
   onClose,
   onUpdateStatus,

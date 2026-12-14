@@ -22,6 +22,8 @@ export interface DepartmentsWorkspaceProps {
 export default function DepartmentsWorkspace({
   initialDepartments,
 }: DepartmentsWorkspaceProps) {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "/meeting-room";
+
   const [departments, setDepartments] =
     useState<DepartmentRecord[]>(initialDepartments);
   const [searchQuery, setSearchQuery] = useState("");
@@ -48,7 +50,7 @@ export default function DepartmentsWorkspace({
   const fetchLatestDepartments = useCallback(async () => {
     try {
       setIsRefreshing(true);
-      const data = await orgService.getDepartments();
+      const data = await orgService.getDepartments<DepartmentRecord>();
       setDepartments(data);
     } catch (err) {
       notify.error({
@@ -105,9 +107,12 @@ export default function DepartmentsWorkspace({
     try {
       setProcessingId(row.dep_id);
       const nextActive = !row.isActive;
-      const updated = await orgService.updateDepartment(row.dep_id, {
-        isActive: nextActive,
-      });
+      const updated = await orgService.updateDepartment<DepartmentRecord>(
+        row.dep_id,
+        {
+          isActive: nextActive,
+        },
+      );
 
       setDepartments((prev) => [
         updated,
@@ -140,7 +145,10 @@ export default function DepartmentsWorkspace({
       setFormServerError("");
 
       if (editDepId !== undefined) {
-        const updated = await orgService.updateDepartment(editDepId, payload);
+        const updated = await orgService.updateDepartment<DepartmentRecord>(
+          editDepId,
+          payload,
+        );
         setDepartments((prev) => [
           updated,
           ...prev.filter((d) => d.dep_id !== editDepId),
@@ -150,7 +158,8 @@ export default function DepartmentsWorkspace({
           description: `อัปเดต "${updated.dep_name}" เรียบร้อยแล้ว`,
         });
       } else {
-        const created = await orgService.createDepartment(payload);
+        const created =
+          await orgService.createDepartment<DepartmentRecord>(payload);
         setDepartments((prev) => [created, ...prev]);
         notify.created({
           title: "เพิ่มแผนกใหม่สำเร็จ",
@@ -273,7 +282,7 @@ export default function DepartmentsWorkspace({
         isOpen={resyncOpen}
         sourceTableName="tbl_department"
         targetTitle="แผนก / กลุ่มงาน"
-        endpointPath="/org/departments/resync"
+        endpointPath={`${basePath}/api/org/departments/resync`}
         onClose={() => setResyncOpen(false)}
         onSuccess={async (summary) => {
           await fetchLatestDepartments();

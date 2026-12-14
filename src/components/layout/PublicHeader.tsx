@@ -54,11 +54,7 @@ export default function PublicHeader({ isLoggedIn }: PublicHeaderProps) {
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <h1 className="font-bold text-base sm:text-xl tracking-tight bg-gradient-to-r from-slate-900 via-indigo-900 to-cyan-700 bg-clip-text text-transparent truncate">
-<<<<<<< HEAD
                 YTH Meeting Room
-=======
-                Smart Meeting Room
->>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
               </h1>
               <span className="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-gradient-to-r from-indigo-500/10 via-violet-500/10 to-cyan-500/10 text-indigo-700 ring-1 ring-inset ring-indigo-500/25">
                 <Sparkles className="w-2.5 h-2.5 text-indigo-600" /> v1.0

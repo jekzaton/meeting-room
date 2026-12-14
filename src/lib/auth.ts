@@ -101,7 +101,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
-<<<<<<< HEAD
     async redirect({ url, baseUrl }) {
       const origin = new URL(baseUrl).origin;
       if (url.startsWith("/")) {
@@ -115,8 +114,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       }
       return `${origin}${basePath}`;
     },
-=======
->>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id;
