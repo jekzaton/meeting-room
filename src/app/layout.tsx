@@ -12,7 +12,11 @@ const prompt = Prompt({
 });
 
 export const metadata: Metadata = {
+<<<<<<< HEAD
   title: "YTH Meeting Room",
+=======
+  title: "Smart Meeting Room | ระบบจองห้องประชุม โรงพยาบาลยางตลาด",
+>>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
   description: "ระบบบริหารจัดการและจองห้องประชุมออนไลน์ โรงพยาบาลยางตลาด",
 };
 

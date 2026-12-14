@@ -163,7 +163,10 @@ export default function Sidebar({ userName, accountTable }: SidebarProps) {
   const pathname = usePathname();
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "/meeting-room";
   const [mobileOpen, setMobileOpen] = useState(false);
+<<<<<<< HEAD
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+=======
+>>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
   const { theme, toggleTheme } = useTheme();
 
   // เปิดซับเมนูอัตโนมัติเมื่ออยู่ในหน้า /admin/users/*
@@ -197,6 +200,7 @@ export default function Sidebar({ userName, accountTable }: SidebarProps) {
     setOpenMenus((prev) => ({ ...prev, [href]: !prev[href] }));
   };
 
+<<<<<<< HEAD
   // ออกจากระบบโดยยึด Origin ปัจจุบันอัตโนมัติ (รองรับทั้ง Localhost, LAN IP และ Domain จริง)
   const handleLogout = async () => {
     if (isLoggingOut) return;
@@ -208,6 +212,8 @@ export default function Sidebar({ userName, accountTable }: SidebarProps) {
     }
   };
 
+=======
+>>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
   const isAdmin = accountTable === "ADMIN";
   const displayName = userName || "Administrator";
   const avatarInitial = displayName.trim().charAt(0).toUpperCase();
@@ -558,16 +564,26 @@ export default function Sidebar({ userName, accountTable }: SidebarProps) {
 
             <button
               type="button"
+<<<<<<< HEAD
               onClick={handleLogout}
               disabled={isLoggingOut}
               title="ออกจากระบบ"
               className={`group w-full flex items-center justify-center gap-2 rounded-xl text-xs font-semibold text-rose-200 hover:text-white bg-gradient-to-r from-rose-500/15 via-rose-500/20 to-red-500/15 hover:from-rose-600 hover:to-red-600 ring-1 ring-rose-400/25 hover:ring-rose-400/50 transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:pointer-events-none ${
+=======
+              onClick={() => signOut({ callbackUrl: `${basePath}/` })}
+              title="ออกจากระบบ"
+              className={`group w-full flex items-center justify-center gap-2 rounded-xl text-xs font-semibold text-rose-200 hover:text-white bg-gradient-to-r from-rose-500/15 via-rose-500/20 to-red-500/15 hover:from-rose-600 hover:to-red-600 ring-1 ring-rose-400/25 hover:ring-rose-400/50 transition-all duration-200 cursor-pointer ${
+>>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
                 collapsed ? "py-2 px-3 lg:px-0 lg:py-2" : "py-2 px-3"
               }`}
             >
               <LogOut className="w-3.5 h-3.5 text-rose-300 group-hover:text-white transition-colors shrink-0" />
               <span className={collapsed ? "lg:hidden" : "inline"}>
+<<<<<<< HEAD
                 {isLoggingOut ? "กำลังออกจากระบบ..." : "ออกจากระบบ"}
+=======
+                ออกจากระบบ
+>>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
               </span>
             </button>
           </div>

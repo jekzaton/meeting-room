@@ -1,5 +1,6 @@
 import { apiClient } from "@/lib/axios";
 import type {
+<<<<<<< HEAD
   DepartmentFormPayload,
   DepartmentRecord,
 } from "@/components/admin/departments/types";
@@ -61,10 +62,44 @@ export const orgService = {
     const { data } = await apiClient.post(
       `/org/${resource}/resync`,
       payload ?? {},
+=======
+  DepartmentRecord,
+  DepartmentFormPayload,
+} from "@/components/admin/departments/types";
+import type {
+  OrgMasterRecord,
+  OrgMasterFormPayload,
+  OrgResourceType,
+} from "@/components/admin/org-master/types";
+import type { PersonDbSummary } from "@/components/admin/common/PersonDbResyncModal";
+
+export interface PersonDbConnectPayload {
+  host?: string;
+  port?: number;
+  database?: string;
+  user?: string;
+  password?: string;
+  defaultPassword?: string;
+}
+
+export const orgService = {
+  // ==================== DEPARTMENTS (dep_id, dep_name, dep_phone) ====================
+  async getDepartments() {
+    const { data } =
+      await apiClient.get<DepartmentRecord[]>("/org/departments");
+    return data;
+  },
+
+  async createDepartment(payload: DepartmentFormPayload) {
+    const { data } = await apiClient.post<DepartmentRecord>(
+      "/org/departments",
+      payload,
+>>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
     );
     return data;
   },
 
+<<<<<<< HEAD
   // ===== Departments Shortcuts =====
   async getDepartments<T = DepartmentRecord>(): Promise<T[]> {
     return orgService.getAll<T>("departments");
@@ -117,5 +152,72 @@ export const orgService = {
     payload?: PersonDbConnectPayload | Record<string, unknown>,
   ): Promise<T> {
     return orgService.resync<T>("positions", payload);
+=======
+  async updateDepartment(
+    depId: number,
+    payload: Partial<DepartmentFormPayload>,
+  ) {
+    const { data } = await apiClient.patch<DepartmentRecord>(
+      `/org/departments/${depId}`,
+      payload,
+    );
+    return data;
+  },
+
+  async deleteDepartment(depId: number) {
+    await apiClient.delete(`/org/departments/${depId}`);
+  },
+
+  async resyncDepartments(payload?: PersonDbConnectPayload) {
+    const { data } = await apiClient.post<{
+      success: boolean;
+      summary: PersonDbSummary;
+    }>("/org/departments/resync", payload ?? {}, { timeout: 45000 });
+    return data;
+  },
+
+  // ==================== POSITIONS & POSITION TYPES ====================
+  async getOrgItems(resource: OrgResourceType) {
+    const { data } = await apiClient.get<OrgMasterRecord[]>(`/org/${resource}`);
+    return data;
+  },
+
+  async createOrgItem(
+    resource: OrgResourceType,
+    payload: OrgMasterFormPayload,
+  ) {
+    const { data } = await apiClient.post<OrgMasterRecord>(
+      `/org/${resource}`,
+      payload,
+    );
+    return data;
+  },
+
+  async updateOrgItem(
+    resource: OrgResourceType,
+    id: string,
+    payload: Partial<OrgMasterFormPayload>,
+  ) {
+    const { data } = await apiClient.patch<OrgMasterRecord>(
+      `/org/${resource}/${id}`,
+      payload,
+    );
+    return data;
+  },
+
+  async deleteOrgItem(resource: OrgResourceType, id: string) {
+    await apiClient.delete(`/org/${resource}/${id}`);
+  },
+
+  async resyncOrgResource(
+    resource: OrgResourceType,
+    payload?: PersonDbConnectPayload,
+  ) {
+    const { data } = await apiClient.post<{
+      success: boolean;
+      summary: PersonDbSummary;
+    }>(`/org/${resource}/resync`, payload ?? {}, { timeout: 45000 });
+    return data;
+>>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
   },
 };

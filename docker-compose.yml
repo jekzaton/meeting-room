@@ -1,4 +1,5 @@
 services:
+<<<<<<< HEAD
   # อัปเดตโครงสร้างตารางและสร้างบัญชี Admin 2 User ไปที่ 172.16.101.34/meeting_db ก่อนเปิดเว็บ
   migrate:
     build:
@@ -33,3 +34,35 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
+=======
+  mysql:
+    image: mysql:8.4
+    container_name: meeting_room_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: meeting_room
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "ping",
+          "-h",
+          "localhost",
+          "-u",
+          "root",
+          "-prootpassword",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mysql_data:
+>>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d

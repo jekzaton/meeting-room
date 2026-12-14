@@ -199,7 +199,11 @@ export default function CreditGuardBadge({
                     เครดิตลิขสิทธิ์ต้นฉบับที่ถูกต้อง
                   </p>
                   <p className="text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-200 via-white to-cyan-200 bg-clip-text text-transparent">
+<<<<<<< HEAD
                     {APP_CREDIT.TEXT}
+=======
+                    @2026 By Ton Thanatnin version 1.0 โรงพยาบาลยางตลาด
+>>>>>>> d5e605f1c2bbb402e34e3d59ce04ae478eb3459d
                   </p>
                 </div>
 
