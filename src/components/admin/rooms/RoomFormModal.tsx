@@ -15,6 +15,7 @@ import {
   Star,
   Trash2,
   Loader2,
+  Wrench,
 } from "lucide-react";
 import {
   ROOM_GRADIENT_PRESETS,
@@ -68,6 +69,8 @@ export default function RoomFormModal({
   );
 
   if (!isOpen) return null;
+
+  const isAvailable = status === "AVAILABLE";
 
   const handleFilesSelected = async (fileList: FileList | null) => {
     if (!fileList || fileList.length === 0) return;
@@ -346,8 +349,8 @@ export default function RoomFormModal({
             />
           </div>
 
-          {/* สถานที่ตั้ง + สถานะ */}
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
+          {/* สถานที่ตั้ง (7 คอลัมน์) + สถานะห้องประชุม Toggle (5 คอลัมน์) */}
+          <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
             <div className="sm:col-span-7">
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 อาคาร / ชั้น / สถานที่ตั้ง{" "}
@@ -361,23 +364,72 @@ export default function RoomFormModal({
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="เช่น อาคารอำนวยการ ชั้น 4"
                   required
-                  className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full h-[44px] pl-10 pr-4 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>
             </div>
 
             <div className="sm:col-span-5">
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              <span className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 สถานะห้องประชุม
-              </label>
-              <select
-                value={status}
-                onChange={(e) => setStatus(e.target.value as RoomStatusType)}
-                className="w-full px-3.5 py-2.5 rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              </span>
+
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isAvailable}
+                onClick={() =>
+                  setStatus((prev) =>
+                    prev === "AVAILABLE" ? "MAINTENANCE" : "AVAILABLE",
+                  )
+                }
+                className={`group w-full h-[44px] px-3.5 rounded-2xl border transition-all duration-200 flex items-center justify-between gap-2.5 cursor-pointer select-none ${
+                  isAvailable
+                    ? "bg-gradient-to-r from-emerald-50/90 to-teal-50/70 dark:from-emerald-500/15 dark:to-teal-500/10 border-emerald-200 dark:border-emerald-500/30 hover:border-emerald-300 shadow-2xs"
+                    : "bg-gradient-to-r from-amber-50/90 to-orange-50/70 dark:from-amber-500/15 dark:to-orange-500/10 border-amber-200 dark:border-amber-500/30 hover:border-amber-300 shadow-2xs"
+                }`}
               >
-                <option value="AVAILABLE">พร้อมใช้งาน (Available)</option>
-                <option value="MAINTENANCE">ปิดปรับปรุง (Maintenance)</option>
-              </select>
+                <div className="flex items-center gap-2 min-w-0">
+                  <span
+                    className={`w-2.5 h-2.5 rounded-full shrink-0 transition-all ${
+                      isAvailable
+                        ? "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.75)] animate-pulse"
+                        : "bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.65)]"
+                    }`}
+                  />
+                  <span
+                    className={`text-xs sm:text-sm font-bold truncate ${
+                      isAvailable
+                        ? "text-emerald-800 dark:text-emerald-200"
+                        : "text-amber-800 dark:text-amber-200"
+                    }`}
+                  >
+                    {isAvailable ? "พร้อมใช้งาน" : "ปิดปรับปรุง"}
+                  </span>
+                </div>
+
+                {/* Pill Switch */}
+                <span
+                  aria-hidden="true"
+                  className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-colors duration-200 ${
+                    isAvailable
+                      ? "bg-gradient-to-r from-emerald-500 to-teal-500 shadow-inner"
+                      : "bg-amber-400 dark:bg-amber-600/80 shadow-inner"
+                  }`}
+                >
+                  <span
+                    className={`inline-flex h-5 w-5 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-black/5 transition-transform duration-200 ${
+                      isAvailable ? "translate-x-5" : "translate-x-0"
+                    }`}
+                  >
+                    {isAvailable ? (
+                      <Check className="w-3 h-3 text-emerald-600 stroke-[3]" />
+                    ) : (
+                      <Wrench className="w-2.5 h-2.5 text-amber-600 stroke-[2.5]" />
+                    )}
+                  </span>
+                </span>
+              </button>
             </div>
           </div>
 

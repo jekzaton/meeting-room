@@ -139,7 +139,7 @@ export default function ManageBookingsHeaderBar({
             </button>
 
             <Link
-              href="/admin/booking"
+              href="/admin/bookings"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 hover:brightness-110 shadow-lg shadow-indigo-950/40 ring-1 ring-white/25 transition"
             >
               <CalendarPlus className="w-4 h-4" />

@@ -1,5 +1,5 @@
 services:
-  # อัปเดตโครงสร้างตารางและสร้างบัญชี Admin 2 User ไปที่ 172.16.101.34/meeting_db ก่อนเปิดเว็บ
+  # เตรียมสิทธิ์โฟลเดอร์อัปโหลด + อัปเดตตาราง + สร้างบัญชี Admin 2 User ไปที่ 172.16.101.34/meeting_db ก่อนเปิดเว็บ
   migrate:
     build:
       context: .
@@ -8,7 +8,9 @@ services:
     container_name: meeting_room_migrate
     env_file:
       - .env
-    command: sh -c "npx prisma db push --skip-generate && npx tsx prisma/seed-product.ts"
+    volumes:
+      - ./public/uploads:/app/public/uploads
+    command: sh -c "mkdir -p /app/public/uploads/rooms /app/public/uploads/guides && chown -R 1001:1001 /app/public/uploads && chmod -R 775 /app/public/uploads && npx prisma db push --skip-generate && npx tsx prisma/seed-product.ts"
     restart: "no"
 
   app:
